@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Red Ink price calculator mock">
+  <rect width="1600" height="900" fill="#F5F0E7"/>
+  <rect x="70" y="70" width="1460" height="760" rx="26" fill="#FBF8F1" stroke="#D8CFC0" stroke-width="2"/>
+  <text x="130" y="170" font-family="'Segoe UI', Arial, sans-serif" font-size="26" font-weight="700" fill="#C0392B" letter-spacing="2">RED INK</text>
+  <text x="130" y="238" font-family="Georgia, 'Times New Roman', serif" font-size="62" fill="#1F1C18">Print price calculator</text>
+  <text x="130" y="286" font-family="'Segoe UI', Arial, sans-serif" font-size="24" fill="#6E6558">Colour · Sides · Binding · Copies</text>
+
+  <g font-family="'Segoe UI', Arial, sans-serif" font-size="26" fill="#3D372E">
+    <rect x="130" y="340" width="420" height="76" rx="14" fill="#F1EBDF" stroke="#D8CFC0"/>
+    <text x="162" y="387">Colour</text>
+    <text x="520" y="387" text-anchor="end" font-weight="600" fill="#1F1C18">Colour</text>
+    <rect x="580" y="340" width="420" height="76" rx="14" fill="#F1EBDF" stroke="#D8CFC0"/>
+    <text x="612" y="387">Sides</text>
+    <text x="970" y="387" text-anchor="end" font-weight="600" fill="#1F1C18">Double</text>
+    <rect x="1030" y="340" width="420" height="76" rx="14" fill="#F1EBDF" stroke="#D8CFC0"/>
+    <text x="1062" y="387">Binding</text>
+    <text x="1420" y="387" text-anchor="end" font-weight="600" fill="#1F1C18">Spiral</text>
+    <rect x="130" y="440" width="420" height="76" rx="14" fill="#F1EBDF" stroke="#D8CFC0"/>
+    <text x="162" y="487">Copies</text>
+    <text x="520" y="487" text-anchor="end" font-weight="600" fill="#1F1C18">40</text>
+  </g>
+
+  <line x1="130" y1="572" x2="1450" y2="572" stroke="#D8CFC0" stroke-width="2"/>
+  <text x="130" y="650" font-family="'Segoe UI', Arial, sans-serif" font-size="24" fill="#6E6558">Estimated total</text>
+  <text x="130" y="738" font-family="Georgia, 'Times New Roman', serif" font-size="86" fill="#1F1C18">Sample price</text>
+  <rect x="1110" y="668" width="340" height="74" rx="37" fill="#4338ca"/>
+  <text x="1280" y="714" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="25" font-weight="600" fill="#FFFFFF">Upload your file</text>
+  <rect x="1130" y="124" width="340" height="52" rx="26" fill="#FBE9E5" stroke="#C0392B" stroke-width="2"/>
+  <text x="1300" y="158" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="22" font-weight="600" fill="#C0392B">Not launched yet</text>
+</svg>

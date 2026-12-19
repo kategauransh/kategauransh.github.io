@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Wallet and ledger backend mock">
+  <rect width="1600" height="900" fill="#0b1418"/>
+  <rect x="70" y="70" width="1460" height="760" rx="26" fill="#101f24" stroke="#1d353c" stroke-width="2"/>
+  <text x="130" y="172" font-family="'Segoe UI', Arial, sans-serif" font-size="24" font-weight="700" fill="#5eead4" letter-spacing="2">WALLET &amp; LEDGER</text>
+  <text x="130" y="246" font-family="Georgia, 'Times New Roman', serif" font-size="64" fill="#f4efe4">Balances that hold under load</text>
+
+  <g font-family="'Segoe UI', Arial, sans-serif" font-size="24" fill="#9fb3b8">
+    <rect x="130" y="320" width="630" height="150" rx="18" fill="#0e1c21" stroke="#1d353c"/>
+    <text x="166" y="372">Concurrent debits</text>
+    <text x="166" y="438" font-size="46" font-weight="700" fill="#f4efe4">40-50</text>
+    <rect x="800" y="320" width="650" height="150" rx="18" fill="#0e1c21" stroke="#1d353c"/>
+    <text x="836" y="372">Test transactions</text>
+    <text x="836" y="438" font-size="46" font-weight="700" fill="#f4efe4">20,000+</text>
+    <rect x="130" y="500" width="630" height="150" rx="18" fill="#0e1c21" stroke="#1d353c"/>
+    <text x="166" y="552">Wallets</text>
+    <text x="166" y="618" font-size="46" font-weight="700" fill="#f4efe4">1,000+</text>
+    <rect x="800" y="500" width="650" height="150" rx="18" fill="#0e1c21" stroke="#0b5454"/>
+    <text x="836" y="552">Balance drift</text>
+    <text x="836" y="618" font-size="46" font-weight="700" fill="#5eead4">None</text>
+  </g>
+
+  <text x="130" y="752" font-family="'Segoe UI', Arial, sans-serif" font-size="24" fill="#9fb3b8">Java · Spring Boot · SQL · Optimistic locking</text>
+  <rect x="1130" y="706" width="320" height="62" rx="31" fill="none" stroke="#5eead4" stroke-width="2"/>
+  <text x="1290" y="746" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="23" font-weight="600" fill="#5eead4">Load-tested</text>
+</svg>
