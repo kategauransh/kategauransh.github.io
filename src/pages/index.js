@@ -2,7 +2,7 @@ import Link from "next/link";
 import Layout from "@/components/Layout";
 import AnimatedText from "@/components/AnimatedText";
 import CircularBadge from "@/components/CircularBadge";
-import { ArrowIcon, ExternalIcon, GitHubIcon, LinkedInIcon, MailIcon } from "@/components/Icons";
+import { ArrowIcon, DownloadIcon, ExternalIcon, GitHubIcon, LinkedInIcon, MailIcon } from "@/components/Icons";
 import { focus, hero, person, projects, sampleSathi } from "@/data/content";
 
 function ProjectCard({ project }) {
@@ -56,6 +56,9 @@ export default function Home() {
             <Link href="/projects/samplesathi" className="btn btnPrimary">
               Read the SampleSathi case study <ArrowIcon />
             </Link>
+            <a href="/Gauransh_Kate_Resume.pdf" download className="btn btnGhost">
+              Download resume <DownloadIcon />
+            </a>
             <a href={`mailto:${person.email}`} className="btn btnGhost">
               Email me
             </a>

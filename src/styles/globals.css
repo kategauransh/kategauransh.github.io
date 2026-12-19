@@ -1073,6 +1073,227 @@ img {
   margin-top: 8px;
 }
 
+/* ---------- Resume ---------- */
+
+.resumeTop {
+  padding: 72px 0 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.resumeTop h1 {
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  margin-bottom: 14px;
+}
+
+/* The sheet always uses the light paper colours, in both themes and in print. */
+.resumeSheet {
+  margin-top: 40px;
+  max-width: 860px;
+  background: #fffdf8;
+  color: #0e1a1f;
+  border: 1px solid rgba(14, 26, 31, 0.14);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 46px 50px 42px;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.resumeSheet a {
+  color: #0e6b6b;
+}
+
+.resumeHead {
+  padding-bottom: 16px;
+  border-bottom: 2px solid #0e6b6b;
+}
+
+.resumeName {
+  font-size: 2.2rem;
+  line-height: 1.05;
+  margin-bottom: 6px;
+}
+
+.resumeRole {
+  color: #0e6b6b;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.resumeContact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 0.86rem;
+  color: #4d5e64;
+}
+
+.resumeSection {
+  margin-top: 22px;
+}
+
+.resumeHeading {
+  font-family: var(--font-jakarta), sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #0e6b6b;
+  margin-bottom: 8px;
+}
+
+.resumeSkills {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.resumeSkills p {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 12px;
+}
+
+.resumeSkills strong {
+  font-weight: 600;
+}
+
+.resumeItem + .resumeItem {
+  margin-top: 12px;
+}
+
+.resumeItem p {
+  color: #34464c;
+}
+
+.resumeItemTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+}
+
+.resumeItemTop strong {
+  font-weight: 700;
+}
+
+.resumeItemTop span {
+  font-size: 0.84rem;
+  color: #4d5e64;
+}
+
+.resumePlace {
+  color: #0e6b6b !important;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.resumeItem ul {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: #34464c;
+}
+
+/* ---------- Print ---------- */
+
+@page {
+  size: A4;
+  margin: 12mm 13mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+  }
+
+  body {
+    transition: none !important;
+  }
+
+  .nav,
+  .footer,
+  .no-print {
+    display: none !important;
+  }
+
+  .siteMain {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .resumeSheet {
+    margin: 0;
+    max-width: none;
+    width: 100%;
+    background: #ffffff;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+    font-size: 9.6pt;
+    line-height: 1.42;
+  }
+
+  .resumeSheet * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .resumeHead {
+    padding-bottom: 10px;
+  }
+
+  .resumeName {
+    font-size: 20pt;
+    margin-bottom: 4px;
+  }
+
+  .resumeRole {
+    font-size: 10pt;
+    margin-bottom: 6px;
+  }
+
+  .resumeContact {
+    font-size: 8.4pt;
+    gap: 2px 12px;
+  }
+
+  .resumeSection {
+    margin-top: 12px;
+  }
+
+  .resumeHeading {
+    font-size: 7.6pt;
+    margin-bottom: 4px;
+  }
+
+  .resumeSkills {
+    gap: 3px;
+  }
+
+  .resumeSkills p {
+    grid-template-columns: 110pt 1fr;
+    gap: 8px;
+  }
+
+  .resumeItem + .resumeItem {
+    margin-top: 7px;
+  }
+
+  .resumeItemTop span {
+    font-size: 8.4pt;
+  }
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 980px) {
@@ -1161,6 +1382,21 @@ img {
 
   .section {
     margin-top: 76px;
+  }
+
+  .resumeTop {
+    padding-top: 48px;
+  }
+
+  .resumeSheet {
+    margin-top: 28px;
+    padding: 28px 22px;
+    font-size: 0.92rem;
+  }
+
+  .resumeSkills p {
+    grid-template-columns: 1fr;
+    gap: 2px;
   }
 
   .footerInner {

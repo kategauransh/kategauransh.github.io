@@ -158,6 +158,35 @@ export const projects = [
   },
 ];
 
+// Short resume lines. Same facts as above, written to fit one page.
+export const resume = {
+  role: "Product Associate candidate · Full-stack builder",
+  summary:
+    "Product-minded full-stack builder with a B.E. in Information Technology (2025). I map a messy workflow, build a small working version and test it like a user. I work in Java, Spring Boot, React and SQL, and use AI tools to move faster.",
+  projects: [
+    {
+      title: "SampleSathi",
+      stack: "HTML / CSS / JavaScript",
+      text: "Sample tracker for small diagnostic labs. Every sample gets a promised turnaround time, urgent samples get half of it, and late samples turn red. Tested end to end by hand; not tested with a real lab yet.",
+    },
+    {
+      title: "Red Ink",
+      stack: "Spring Boot, React, AWS S3, Razorpay (test mode)",
+      text: "Printing and delivery app for print shops: a price calculator for colour, sides, binding and copies, an admin order dashboard, secure file upload and checkout in test mode. Not launched yet.",
+    },
+    {
+      title: "Wallet & Ledger Backend",
+      stack: "Java, Spring Boot, SQL",
+      text: "Wallet backend using optimistic locking to keep balances correct under concurrent debits. Load-tested with 40-50 concurrent debits, 1,000+ wallets and 20,000+ test transactions, with no drift.",
+    },
+    {
+      title: "Multi-tenant SaaS & Kafka",
+      stack: "Spring Boot, SQL, Apache Kafka",
+      text: "Tenant-isolated task backend tested with 10 tenants, 100+ users and 3,000+ test tasks. Kafka notification service with 5 topics, tested at 250-300 events per second.",
+    },
+  ],
+};
+
 export const sampleSathi = {
   title: "SampleSathi",
   subtitle: "Sample tracking for small diagnostic labs",
