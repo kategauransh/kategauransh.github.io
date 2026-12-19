@@ -28,7 +28,6 @@ export default function Projects() {
           <div className="featuredBody">
             <div className="cardMeta">
               <span>{sampleSathi.meta}</span>
-              <span>{featured.status}</span>
             </div>
             <h3>{featured.title}</h3>
             <p>{featured.summary}</p>
