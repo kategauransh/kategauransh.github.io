@@ -1,6 +1,6 @@
 // All facts come from Gauransh_Kate_CV_Product_Associate.pdf (Dec 2026).
 // PLACEHOLDERS TO REPLACE BEFORE PUBLISHING:
-// - [ADD YOUR PHOTO] drop a real photo at public/images/profile/gauransh.jpg and add it in the hero if you want one.
+// - [ADD YOUR PHOTO] a real photo is now at public/images/profile/gauransh.jpg and used in the hero and about pages.
 // - [ADD YOUR DOMAIN] set it in src/pages/_document.js or the metadata below after the first deploy.
 
 export const person = {
@@ -11,7 +11,7 @@ export const person = {
   phone: "+91 88153 83700",
   github: "https://github.com/kategauransh",
   linkedin: "https://www.linkedin.com/in/gauranshkate26",
-  languages: ["English", "Hindi", "Marathi"],
+  languages: ["English", "Hindi", "Marathi", "Japanese (basics)"],
 };
 
 export const hero = {
@@ -19,6 +19,7 @@ export const hero = {
   headline: "I turn messy workflows into working products.",
   intro:
     "B.E. Information Technology (2025). I look for a messy workflow, map the steps, build a small working version and test it like a user. I use AI tools to move faster, and I can talk to engineers in their own language.",
+  introHighlight: "messy workflow",
   availability: "Open to Product Associate roles in Pune · Immediate joiner",
 };
 
@@ -43,40 +44,65 @@ export const focus = [
 // Three colour-coded groups, in the style of the Peacock & Saffron reference.
 export const skills = [
   {
-    title: "Product",
+    title: "Product & strategy",
     tone: "teal",
     note: "From a messy workflow to a testable plan.",
     items: [
       "Workflow mapping",
       "User flows",
       "Feature scoping",
-      "Manual testing",
-      "Domain research",
-      "AI-assisted prototyping",
+      "AI product management",
     ],
     proof: { text: "the SampleSathi case study", href: "/projects/samplesathi" },
   },
   {
-    title: "Back-end & data",
+    title: "Research & discovery",
     tone: "indigo",
-    note: "Services and data that stay correct under load.",
+    note: "Understanding users before building.",
     items: [
-      "Java",
-      "Spring Boot",
-      "REST APIs",
-      "SQL (MySQL, Oracle)",
-      "Apache Kafka",
-      "AWS S3",
-      "Razorpay (test mode)",
+      "User research",
+      "Customer behaviour analysis",
+      "Consumer psychology",
+      "Market research",
     ],
-    proof: { text: "Wallet & Ledger, Multi-tenant SaaS & Kafka, Red Ink", href: "/projects" },
+    proof: { text: "field work at Wings for Dreams NGO and family business", href: "/about" },
   },
   {
-    title: "Front-end & workflow",
+    title: "Analytics & delivery",
     tone: "saffron",
-    note: "Working interfaces and the tools to ship them.",
-    items: ["React", "JavaScript", "HTML / CSS", "Git / GitHub"],
-    proof: { text: "the SampleSathi board and the Red Ink dashboard", href: "/projects" },
+    note: "Measuring what matters and shipping it.",
+    items: [
+      "Product analytics",
+      "KPI tracking",
+      "Scrum methodology",
+      "UI / UX fundamentals",
+    ],
+    proof: { text: "wallet and multi-tenant backends, load-tested", href: "/projects" },
+  },
+  {
+    title: "AI, tools & tech",
+    tone: "teal",
+    note: "Building faster with the right tools.",
+    items: [
+      "Prompt engineering",
+      "Claude Code",
+      "LLM APIs",
+      "Java",
+    ],
+    proof: { text: "AI automations and open-source projects", href: "/projects" },
+  },
+  {
+    title: "Soft skills",
+    tone: "indigo",
+    note: "How I work with people.",
+    items: [
+      "Strategic thinking",
+      "Analytical empathy",
+      "Active listening",
+      "Communication",
+      "Negotiation",
+    ],
+    proof: { text: "field fundraising and family business coordination", href: "/about" },
   },
 ];
 
@@ -85,9 +111,44 @@ export const experience = [
     role: "Trainee, Full-stack Java",
     place: "Naresh i Technologies, Hyderabad",
     time: "Sep 2025 - Present",
+    professional: true,
+    resume: true,
     points: [
-      "Full-stack Java training covering Spring Boot, REST APIs, React and SQL.",
-      "Built and load-tested the wallet, multi-tenant SaaS and Kafka notification projects below.",
+      "Applied Spring Boot, REST APIs, React and SQL to the four projects below.",
+      "Built and load-tested the wallet, multi-tenant SaaS and Kafka notification backends.",
+    ],
+  },
+  {
+    role: "Volunteer fundraiser (field work)",
+    place: "Wings for Dreams NGO, Pune",
+    time: "2 months (2025)",
+    professional: false,
+    resume: true,
+    points: [
+      "Field fundraising: engaged potential donors, converted leads into contributions and supported fundraising development.",
+      "Built communication, active listening, negotiation and interpersonal skills through direct donor and volunteer interactions.",
+      "Coordinated with NGO volunteers and the board; ran in-person outreach and community engagement.",
+    ],
+  },
+  {
+    role: "Family business operations",
+    place: "Ganpati selling and firecracker shop",
+    time: "Seasonal, ongoing",
+    resume: true,
+    points: [
+      "Helped run two seasonal family businesses: Ganpati idol selling and a firecracker shop.",
+      "Scaled revenue roughly 600% by reading market patterns and adjusting stock, pricing and display.",
+      "Practised customer psychology, product positioning and negotiation in direct face-to-face sales.",
+    ],
+  },
+  {
+    role: "E-commerce and online selling",
+    place: "Meesho, Flipkart and own store",
+    time: "Ongoing",
+    points: [
+      "Run a pattern analyser to read market and product patterns before listing.",
+      "Started an own store on Meesho and Flipkart; upload products and manage listings online.",
+      "Engage buyers directly, answer queries and build trust to convert interest into sales.",
     ],
   },
 ];
@@ -98,12 +159,6 @@ export const education = [
     place: "Smt. Kashibai Navale College of Engineering, Pune",
     time: "2021 - 2025",
     detail: "HSC (12th): 76%",
-  },
-  {
-    title: "Java Certificate",
-    place: "HackerRank",
-    time: "",
-    detail: "",
   },
 ];
 
@@ -119,6 +174,7 @@ export const projects = [
     stack: ["HTML", "CSS", "JavaScript"],
     cover: "/images/projects/samplesathi-cover.svg",
     live: "https://kategauransh.github.io/samplesathi/",
+    demoVideo: "https://www.loom.com/share/5c6bf6e0ae9d4807bc887da7d3b04fb4",
     caseStudy: "/projects/samplesathi",
     featured: true,
   },
@@ -163,35 +219,138 @@ export const resume = {
   role: "Product Associate candidate · Full-stack builder",
   summary:
     "Product-minded full-stack builder with a B.E. in Information Technology (2025). I map a messy workflow, build a small working version and test it like a user. I work in Java, Spring Boot, React and SQL, and use AI tools to move faster.",
+  skills: [
+    {
+      title: "Product",
+      items: [
+        "Workflow mapping",
+        "User flows",
+        "Feature scoping",
+        "Manual testing",
+        "Domain research",
+        "AI-assisted prototyping",
+      ],
+    },
+    {
+      title: "Back-end & data",
+      items: [
+        "Java",
+        "Spring Boot",
+        "REST APIs",
+        "SQL (MySQL, Oracle)",
+        "Apache Kafka",
+        "AWS S3",
+        "Razorpay (test mode)",
+      ],
+    },
+    {
+      title: "Front-end & workflow",
+      items: ["React", "JavaScript", "HTML / CSS", "Git / GitHub"],
+    },
+  ],
   projects: [
     {
       title: "SampleSathi",
       stack: "HTML / CSS / JavaScript",
-      text: "Sample tracker for small diagnostic labs. Every sample gets a promised turnaround time, urgent samples get half of it, and late samples turn red. Tested end to end by hand; not tested with a real lab yet.",
+      links: [
+        { label: "Live demo", href: "https://kategauransh.github.io/samplesathi/" },
+        { label: "Demo video", href: "https://www.loom.com/share/5c6bf6e0ae9d4807bc887da7d3b04fb4" },
+      ],
+      bullets: [
+        "Small diagnostic labs track samples on paper, so staff cannot see which sample is late.",
+        "Built one board for five stages, from collected to delivered. Each sample gets a promised time from the test turnaround time; urgent samples get half. Late samples turn red.",
+        "One tap copies a WhatsApp message when a report is ready. Runs in the browser with no server.",
+        "Tested end to end by hand; not yet tested with a real lab.",
+      ],
     },
     {
       title: "Red Ink",
       stack: "Spring Boot, React, AWS S3, Razorpay (test mode)",
-      text: "Printing and delivery app for print shops: a price calculator for colour, sides, binding and copies, an admin order dashboard, secure file upload and checkout in test mode. Not launched yet.",
+      bullets: [
+        "Printing and delivery app for print shops, with a price calculator for colour, sides, binding and copies.",
+        "Admin order dashboard, secure file upload and Razorpay checkout in test mode.",
+        "Not launched yet; next step is a pilot with a local print shop.",
+      ],
     },
     {
       title: "Wallet & Ledger Backend",
       stack: "Java, Spring Boot, SQL",
-      text: "Wallet backend using optimistic locking to keep balances correct under concurrent debits. Load-tested with 40-50 concurrent debits, 1,000+ wallets and 20,000+ test transactions, with no drift.",
+      bullets: [
+        "Wallet backend using optimistic locking to keep balances correct under concurrent debits.",
+        "Load-tested with 40-50 concurrent debits, 1,000+ wallets and 20,000+ test transactions, with no drift.",
+      ],
     },
     {
       title: "Multi-tenant SaaS & Kafka",
       stack: "Spring Boot, SQL, Apache Kafka",
-      text: "Tenant-isolated task backend tested with 10 tenants, 100+ users and 3,000+ test tasks. Kafka notification service with 5 topics, tested at 250-300 events per second.",
+      bullets: [
+        "Tenant-isolated task backend tested with 10 tenants, 100+ users and 3,000+ test tasks.",
+        "Kafka notification service with 5 topics, tested at 250-300 events per second.",
+      ],
     },
   ],
+  education: [
+    {
+      title: "B.E. Information Technology",
+      place: "Smt. Kashibai Navale College of Engineering, Pune",
+      time: "2021 - 2025",
+      detail: "HSC (12th): 76%",
+    },
+    {
+      title: "Java Certificate",
+      place: "HackerRank",
+      time: "",
+      detail: "",
+    },
+  ],
+  languages: ["English", "Hindi", "Marathi"],
 };
+
+export const productApproach = [
+  {
+    step: "1",
+    title: "Understand the problem",
+    text: "What does the user actually need? Write the problem in one sentence before thinking about solutions.",
+  },
+  {
+    step: "2",
+    title: "Research",
+    text: "Use AI tools, study the market and watch how people behave today. Listen before proposing.",
+  },
+  {
+    step: "3",
+    title: "Metric analysis",
+    text: "Define success signals and the trade-offs. Decide what you will measure and what you will ignore.",
+  },
+  {
+    step: "4",
+    title: "Product goals and priorities",
+    text: "Set clear goals and rank them. Connect business fundamentals with user-centred thinking.",
+  },
+  {
+    step: "5",
+    title: "Develop solutions",
+    text: "Turn the idea into actionable steps. Minimise cognitive load for the primary user.",
+  },
+  {
+    step: "6",
+    title: "Test and validate",
+    text: "Gather information and check the assumptions. Run a small test before building more.",
+  },
+  {
+    step: "7",
+    title: "Improve and iterate",
+    text: "Iterate based on insights and performance. Keep the loop short.",
+  },
+];
 
 export const sampleSathi = {
   title: "SampleSathi",
   subtitle: "Sample tracking for small diagnostic labs",
   meta: "Independent product demo · Dec 2026 · HTML / CSS / JavaScript",
   live: "https://kategauransh.github.io/samplesathi/",
+  demoVideo: "https://www.loom.com/share/5c6bf6e0ae9d4807bc887da7d3b04fb4",
+  demoVideoEmbed: "https://www.loom.com/embed/5c6bf6e0ae9d4807bc887da7d3b04fb4",
   stages: ["Collected", "In Lab", "Report Ready", "Verified", "Delivered"],
   problem:
     "Small diagnostic labs often track samples on paper. Reception writes the patient and test details in a register. The lab desk gets the tube, but it does not know which sample is late. Patients then call the lab to ask about their reports, and the front desk has to search the register for each call.",

@@ -2,7 +2,7 @@ import { person } from "@/data/content";
 
 export default function Footer() {
   return (
-    <footer className="footer">
+    <footer className="footer no-print">
       <div className="footerInner">
         <span>© {new Date().getFullYear()} {person.name}. Built with Next.js.</span>
         <div className="footerLinks">

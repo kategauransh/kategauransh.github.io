@@ -701,9 +701,66 @@ img {
   margin-top: 44px;
 }
 
+.aboutPhoto {
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  margin-bottom: 28px;
+  max-width: 320px;
+}
+
+.aboutPhoto img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
 .aboutBlock h2 {
   font-size: 1.9rem;
   margin-bottom: 18px;
+}
+
+.approachList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.approachItem {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.approachStep {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.approachItem h3 {
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+
+.approachItem p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0;
 }
 
 .skillGroup + .skillGroup {
@@ -956,6 +1013,39 @@ img {
   height: auto;
 }
 
+.caseVideo {
+  margin-top: 24px;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.videoFrame {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+}
+
+.videoFrame iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.caseVideoCaption {
+  padding: 14px 20px 18px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
 .caseBody {
   max-width: 46rem;
   margin: 64px auto 0;
@@ -1108,41 +1198,84 @@ img {
 }
 
 .resumeHead {
-  padding-bottom: 16px;
-  border-bottom: 2px solid #0e6b6b;
+  text-align: center;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #0e1a1f;
 }
 
 .resumeName {
-  font-size: 2.2rem;
-  line-height: 1.05;
-  margin-bottom: 6px;
+  font-family: var(--font-jakarta), sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  margin-bottom: 4px;
 }
 
 .resumeRole {
   color: #0e6b6b;
   font-weight: 600;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+
+.resumeAvail {
+  color: #34464c;
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-bottom: 6px;
 }
 
 .resumeContact {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 16px;
-  font-size: 0.86rem;
-  color: #4d5e64;
+  justify-content: center;
+  gap: 2px 10px;
+  font-size: 0.84rem;
+  color: #34464c;
+}
+
+.resumeKey {
+  color: #0b4f4f;
+  font-weight: 700;
+}
+
+.resumeContactItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.resumeContactIcon {
+  display: inline-flex;
+  align-items: center;
+  color: #0e6b6b;
+  padding: 0 2px;
+}
+
+.resumeContactItem svg,
+.resumeContactIcon svg {
+  flex: none;
+}
+
+.resumeSep {
+  color: #9fb0b5;
 }
 
 .resumeSection {
-  margin-top: 22px;
+  margin-top: 20px;
 }
 
 .resumeHeading {
   font-family: var(--font-jakarta), sans-serif;
-  font-size: 0.76rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #0e6b6b;
+  color: #0e1a1f;
+  border-bottom: 1.5px solid #0e1a1f;
+  padding-bottom: 3px;
   margin-bottom: 8px;
 }
 
@@ -1159,7 +1292,8 @@ img {
 }
 
 .resumeSkills strong {
-  font-weight: 600;
+  font-weight: 700;
+  color: #0e6b6b;
 }
 
 .resumeItem + .resumeItem {
@@ -1167,7 +1301,11 @@ img {
 }
 
 .resumeItem p {
-  color: #34464c;
+  color: #1f2f35;
+}
+
+.resumeItem li {
+  color: #1f2f35;
 }
 
 .resumeItemTop {
@@ -1209,6 +1347,11 @@ img {
 }
 
 @media print {
+  @page {
+    size: A4;
+    margin: 0.1in;
+  }
+
   html,
   body {
     background: #ffffff !important;
@@ -1220,7 +1363,14 @@ img {
 
   .nav,
   .footer,
-  .no-print {
+  .no-print,
+  .skipLink,
+  .backToTop,
+  .cursorGlow,
+  .askFab,
+  .askPanel,
+  footer,
+  .footer {
     display: none !important;
   }
 
@@ -1240,7 +1390,7 @@ img {
     box-shadow: none;
     padding: 0;
     font-size: 9.6pt;
-    line-height: 1.42;
+    line-height: 1.32;
   }
 
   .resumeSheet * {
@@ -1249,39 +1399,50 @@ img {
   }
 
   .resumeHead {
-    padding-bottom: 10px;
+    padding-bottom: 8px;
   }
 
   .resumeName {
-    font-size: 20pt;
-    margin-bottom: 4px;
+    font-size: 19pt;
+    margin-bottom: 3px;
   }
 
   .resumeRole {
     font-size: 10pt;
-    margin-bottom: 6px;
+    margin-bottom: 2px;
+  }
+
+  .resumeAvail {
+    font-size: 8.8pt;
+    margin-bottom: 4px;
   }
 
   .resumeContact {
     font-size: 8.4pt;
-    gap: 2px 12px;
+    gap: 2px 8px;
+  }
+
+  .resumeKey {
+    color: #0b4f4f !important;
+    font-weight: 700;
   }
 
   .resumeSection {
-    margin-top: 12px;
+    margin-top: 10px;
   }
 
   .resumeHeading {
-    font-size: 7.6pt;
+    font-size: 9.4pt;
     margin-bottom: 4px;
+    padding-bottom: 2px;
   }
 
   .resumeSkills {
-    gap: 3px;
+    gap: 1px;
   }
 
   .resumeSkills p {
-    grid-template-columns: 110pt 1fr;
+    grid-template-columns: 122pt 1fr;
     gap: 8px;
   }
 
@@ -1289,8 +1450,25 @@ img {
     margin-top: 7px;
   }
 
+  .resumeItemTop strong {
+    font-size: 9.6pt;
+  }
+
   .resumeItemTop span {
     font-size: 8.4pt;
+  }
+
+  .resumePlace {
+    font-size: 9.2pt !important;
+  }
+
+  .resumeItem p {
+    font-size: 9.6pt;
+  }
+
+  .resumeItem ul {
+    font-size: 9.6pt;
+    gap: 1px;
   }
 }
 
@@ -1414,4 +1592,359 @@ img {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+
+  .highlight {
+    background-size: 100% 100% !important;
+  }
+}
+
+/* ---------- Extra motion ---------- */
+
+.heroShot {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: rotate(1.2deg) translateY(0);
+  }
+  50% {
+    transform: rotate(1.2deg) translateY(-8px);
+  }
+}
+
+.statusDot {
+  animation: pulse 2.4s infinite;
+}
+
+.logoDot {
+  animation: pulse 3s infinite;
+}
+
+/* ---------- Skip link ---------- */
+
+.skipLink {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 100;
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.skipLink:focus {
+  left: 8px;
+}
+
+/* ---------- Back to top ---------- */
+
+.backToTop {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  z-index: 40;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.backToTop:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---------- Floating shapes ---------- */
+
+.hero {
+  position: relative;
+}
+
+.floatingShapes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.35;
+}
+
+.shape1 {
+  width: 260px;
+  height: 260px;
+  background: var(--accent);
+  top: -40px;
+  right: -60px;
+  animation: floatShape 12s ease-in-out infinite;
+}
+
+.shape2 {
+  width: 200px;
+  height: 200px;
+  background: var(--indigo);
+  bottom: 40px;
+  left: -40px;
+  animation: floatShape 16s ease-in-out infinite reverse;
+}
+
+.shape3 {
+  width: 160px;
+  height: 160px;
+  background: var(--saffron);
+  top: 40%;
+  left: 40%;
+  animation: floatShape 20s ease-in-out infinite;
+}
+
+@keyframes floatShape {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(18px, -24px); }
+}
+
+/* ---------- Cursor glow ---------- */
+
+.cursorGlow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 360px;
+  height: 360px;
+  margin-left: -180px;
+  margin-top: -180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 14%, transparent) 0%, transparent 62%);
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.25s ease;
+  mix-blend-mode: normal;
+}
+
+[data-theme="dark"] .cursorGlow {
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 18%, transparent) 0%, transparent 65%);
+  mix-blend-mode: screen;
+}
+
+/* ---------- Stats ---------- */
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 32px 0;
+}
+
+.stat {
+  text-align: left;
+}
+
+.statNum {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.statLabel {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+
+/* ---------- Text highlight ---------- */
+
+.highlight {
+  background-image: linear-gradient(120deg, var(--accent-soft) 0%, var(--accent-soft) 100%);
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  background-position: left center;
+  padding: 0 4px;
+  border-radius: 4px;
+}
+
+/* ---------- Typewriter caret ---------- */
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--accent);
+  margin-left: 3px;
+  vertical-align: text-bottom;
+  animation: blink 1s steps(2) infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* ---------- Tilt ---------- */
+
+.tilt {
+  transform-style: preserve-3d;
+}
+
+/* ---------- Responsive stats ---------- */
+
+@media (max-width: 720px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .cursorGlow {
+    display: none;
+  }
+}
+
+.hero > div,
+.hero > motion.div {
+  position: relative;
+  z-index: 1;
+}
+
+/* Ask about Gauransh chat */
+.askFab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 60;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+.askFab:hover { transform: translateY(-2px); filter: brightness(1.05); }
+
+.askPanel {
+  position: fixed;
+  right: 20px;
+  bottom: 76px;
+  z-index: 60;
+  width: 340px;
+  max-width: calc(100vw - 40px);
+  max-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.askHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.95rem;
+}
+.askHead button {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.askBody {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 120px;
+}
+.askBubble {
+  max-width: 85%;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  white-space: pre-wrap;
+}
+.askBubble.user {
+  align-self: flex-end;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.askBubble.assistant {
+  align-self: flex-start;
+  background: var(--bg-soft);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.askChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.askChips button {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.askChips button:hover { border-color: var(--accent); color: var(--accent); }
+.askForm {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  border-top: 1px solid var(--border);
+}
+.askForm input {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.9rem;
+}
+.askForm button {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+.askForm button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+@media (max-width: 480px) {
+  .askPanel { right: 12px; bottom: 68px; width: calc(100vw - 24px); }
+  .askFab { right: 12px; bottom: 12px; }
 }

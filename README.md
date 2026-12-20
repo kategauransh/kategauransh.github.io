@@ -50,3 +50,20 @@ on [Unsplash](https://unsplash.com/photos/ILip77SbmOE?utm_source=unsplash&utm_me
 From the creator: [SmartHeadshots AI — AI headshot generator](https://www.smartheadshots.ai/).
 
 I also built [AI Room Design, an AI room design app](https://www.airoomdesignapp.com).
+
+## "Ask about Gauransh" chat
+
+The portfolio includes a floating chat button (bottom right) that answers questions about Gauransh using Freebuff's OpenAI-compatible API.
+
+Local setup:
+1. Copy `.env.example` to `.env.local`.
+2. Fill in `FREEBUFF_BASE_URL`, `FREEBUFF_API_KEY` and `FREEBUFF_MODEL`.
+   - Get a key at https://freebuff.com/account/api (Settings -> Developer API).
+   - Test the key with `GET {base}/models` and pick a fast chat model id for `FREEBUFF_MODEL`.
+
+On Vercel, add these environment variables:
+- `FREEBUFF_API_KEY`
+- `FREEBUFF_BASE_URL`
+- `FREEBUFF_MODEL`
+
+The key stays on the server only. It is never sent to the browser.

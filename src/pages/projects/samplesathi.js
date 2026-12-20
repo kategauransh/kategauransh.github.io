@@ -1,5 +1,7 @@
 import Link from "next/link";
 import Layout from "@/components/Layout";
+import Reveal from "@/components/Reveal";
+import Tilt from "@/components/Tilt";
 import { ArrowLeftIcon, ExternalIcon } from "@/components/Icons";
 import { person, sampleSathi } from "@/data/content";
 
@@ -11,7 +13,7 @@ export default function SampleSathiCaseStudy() {
       title="SampleSathi case study — Gauransh Kate"
       description="SampleSathi: a browser-based sample tracker for small diagnostic labs. Problem, what I built, decisions, learnings and next step."
     >
-      <header className="caseHeader">
+      <Reveal as="header" className="caseHeader">
         <Link href="/projects" className="backLink">
           <ArrowLeftIcon /> All projects
         </Link>
@@ -19,26 +21,46 @@ export default function SampleSathiCaseStudy() {
         <p className="caseSubtitle">{s.subtitle}</p>
         <p className="caseMeta">{s.meta}</p>
         <div className="btnRow">
-          <a href={s.live} target="_blank" rel="noopener noreferrer" className="btn btnPrimary">
+          <a href={s.demoVideo} target="_blank" rel="noopener noreferrer" className="btn btnPrimary">
+            Watch the demo <ExternalIcon />
+          </a>
+          <a href={s.live} target="_blank" rel="noopener noreferrer" className="btn btnGhost">
             Open the live demo <ExternalIcon />
           </a>
           <a href={`mailto:${person.email}`} className="btn btnGhost">
             Ask me about it
           </a>
         </div>
-      </header>
+      </Reveal>
 
-      <div className="caseCover">
-        <img src="/images/projects/samplesathi-cover.svg" alt="SampleSathi board with five samples, promised times and one overdue sample in red" />
-      </div>
+      <Reveal className="caseCover" delay={0.1}>
+        <Tilt>
+          <img src="/images/projects/samplesathi-cover.svg" alt="SampleSathi board with five samples, promised times and one overdue sample in red" />
+        </Tilt>
+      </Reveal>
+
+      <Reveal className="caseVideo" delay={0.15}>
+        <div className="videoFrame">
+          <iframe
+            src={s.demoVideoEmbed}
+            title="SampleSathi demo video"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+          />
+        </div>
+        <p className="caseVideoCaption">
+          A short walk-through of the board, the promised-time rule and the WhatsApp message copy.
+        </p>
+      </Reveal>
 
       <article className="caseBody">
-        <section className="caseSection">
+        <Reveal as="section" className="caseSection">
           <h2>The problem</h2>
           <p>{s.problem}</p>
-        </section>
+        </Reveal>
 
-        <section className="caseSection">
+        <Reveal as="section" className="caseSection">
           <h2>What I built</h2>
           <p>SampleSathi is one simple board that sets a promised time for each sample and shows its stage.</p>
           <div className="flow" aria-label="Sample stages">
@@ -54,9 +76,9 @@ export default function SampleSathiCaseStudy() {
               <li key={item}>{item}</li>
             ))}
           </ul>
-        </section>
+        </Reveal>
 
-        <section className="caseSection">
+        <Reveal as="section" className="caseSection">
           <h2>What I decided</h2>
           <div className="decisionGrid">
             {s.decisions.map((item) => (
@@ -66,14 +88,14 @@ export default function SampleSathiCaseStudy() {
               </div>
             ))}
           </div>
-        </section>
+        </Reveal>
 
-        <section className="caseSection">
+        <Reveal as="section" className="caseSection">
           <h2>What I learned</h2>
           <p>{s.learned}</p>
-        </section>
+        </Reveal>
 
-        <section className="caseSection">
+        <Reveal as="section" className="caseSection">
           <h2>Honest limits</h2>
           <div className="callout">
             <ul>
@@ -82,14 +104,14 @@ export default function SampleSathiCaseStudy() {
               ))}
             </ul>
           </div>
-        </section>
+        </Reveal>
 
-        <section className="caseSection">
+        <Reveal as="section" className="caseSection">
           <h2>Next step</h2>
           <div className="nextStep">
             <p>{s.nextStep}</p>
           </div>
-        </section>
+        </Reveal>
       </article>
     </Layout>
   );

@@ -1,16 +1,22 @@
 import Link from "next/link";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import Layout from "@/components/Layout";
-import AnimatedText from "@/components/AnimatedText";
+import Typewriter from "@/components/Typewriter";
+import FloatingShapes from "@/components/FloatingShapes";
+import Tilt from "@/components/Tilt";
+import Highlight from "@/components/Highlight";
+import Counter from "@/components/Counter";
 import CircularBadge from "@/components/CircularBadge";
+import Reveal from "@/components/Reveal";
 import { ArrowIcon, DownloadIcon, ExternalIcon, GitHubIcon, LinkedInIcon, MailIcon } from "@/components/Icons";
 import { focus, hero, person, projects, sampleSathi } from "@/data/content";
 
 function ProjectCard({ project }) {
   return (
     <article className="card projectCard">
-      <div className="projectCardMedia">
+      <Tilt className="projectCardMedia">
         <img src={project.cover} alt={`${project.title} cover`} loading="lazy" />
-      </div>
+      </Tilt>
       <div className="projectCardBody">
         <div className="cardMeta">
           <span>{project.kicker}</span>
@@ -37,11 +43,16 @@ function ProjectCard({ project }) {
 }
 
 export default function Home() {
+  const reduce = useReducedMotion();
+  const { scrollY } = useScroll();
+  const parallaxY = useTransform(scrollY, [0, 600], [0, reduce ? 0 : -40]);
+
   const others = projects.filter((project) => !project.featured);
 
   return (
     <Layout>
       <section className="hero">
+        <FloatingShapes />
         <div>
           <div className="statusPill">
             <span className="statusDot" />
@@ -49,9 +60,22 @@ export default function Home() {
           </div>
           <p className="heroGreeting">{hero.greeting}</p>
           <h1 className="heroTitle">
-            <AnimatedText text={hero.headline} />
+            <Typewriter text={hero.headline} />
           </h1>
-          <p className="heroIntro">{hero.intro}</p>
+          <p className="heroIntro">
+            {(() => {
+              const phrase = hero.introHighlight;
+              const idx = phrase ? hero.intro.indexOf(phrase) : -1;
+              if (idx === -1) return hero.intro;
+              return (
+                <>
+                  {hero.intro.slice(0, idx)}
+                  <Highlight>{phrase}</Highlight>
+                  {hero.intro.slice(idx + phrase.length)}
+                </>
+              );
+            })()}
+          </p>
           <div className="btnRow">
             <Link href="/projects/samplesathi" className="btn btnPrimary">
               Read the SampleSathi case study <ArrowIcon />
@@ -88,24 +112,47 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="heroVisual">
-          <CircularBadge />
-          <div className="heroShot">
-            <img src="/images/projects/samplesathi-cover.svg" alt="SampleSathi board with one overdue sample in red" />
-          </div>
-          <p className="heroCaption">SampleSathi board (demo data). Built and tested by me.</p>
-        </div>
+        <motion.div style={{ y: parallaxY }} className="heroVisual">
+          <Reveal className="heroVisual" delay={0.15}>
+            <CircularBadge />
+            <Tilt className="heroShot">
+              <img src="/images/profile/gauransh.jpg" alt="Portrait of Gauransh Kate" />
+            </Tilt>
+            <p className="heroCaption">Gauransh Kate — Product Associate candidate, Pune.</p>
+          </Reveal>
+        </motion.div>
       </section>
 
       <section className="section" aria-label="How I work">
         <div className="focusGrid">
           {focus.map((item, index) => (
-            <div key={item.title} className="focusItem">
+            <Reveal key={item.title} as="div" className="focusItem" delay={index * 0.1}>
               <span className={`focusNum focusNum--${item.tone}`}>0{index + 1}</span>
               <h3>{item.title}</h3>
               <p>{item.text}</p>
-            </div>
+            </Reveal>
           ))}
+        </div>
+      </section>
+
+      <section className="section" aria-label="By the numbers">
+        <div className="statsGrid">
+          <div className="stat">
+            <div className="statNum"><Counter value={4} /></div>
+            <div className="statLabel">Projects built</div>
+          </div>
+          <div className="stat">
+            <div className="statNum"><Counter value={3} /></div>
+            <div className="statLabel">Languages spoken</div>
+          </div>
+          <div className="stat">
+            <div className="statNum"><Counter value={1000} suffix="+" /></div>
+            <div className="statLabel">Wallets load-tested</div>
+          </div>
+          <div className="stat">
+            <div className="statNum"><Counter value={250} suffix="+" /></div>
+            <div className="statLabel">Events per second</div>
+          </div>
         </div>
       </section>
 
@@ -113,17 +160,19 @@ export default function Home() {
         <div className="sectionHead">
           <div>
             <span className="sectionKicker">Selected work</span>
-            <h2 className="sectionTitle">Projects I built and tested</h2>
+            <h2 className="sectionTitle">
+              Projects I <Highlight>built and tested</Highlight>
+            </h2>
           </div>
           <Link href="/projects" className="textLink">
             All projects <ArrowIcon />
           </Link>
         </div>
 
-        <article className="card featured">
-          <div className="featuredMedia">
+        <Reveal as="article" className="card featured">
+          <Tilt className="featuredMedia">
             <img src="/images/projects/samplesathi-cover.svg" alt="SampleSathi board with samples and promised times" />
-          </div>
+          </Tilt>
           <div className="featuredBody">
             <div className="cardMeta">
               <span>{sampleSathi.meta}</span>
@@ -145,6 +194,14 @@ export default function Home() {
                 Read the case study <ArrowIcon />
               </Link>
               <a
+                href={sampleSathi.demoVideo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btnGhost"
+              >
+                Watch demo <ExternalIcon />
+              </a>
+              <a
                 href={sampleSathi.live}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -157,17 +214,19 @@ export default function Home() {
               Demo only. Prices and TAT are sample data. Not tested with a real lab yet.
             </p>
           </div>
-        </article>
+        </Reveal>
 
         <div className="projectGrid">
-          {others.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+          {others.map((project, i) => (
+            <Reveal key={project.slug} delay={i * 0.08}>
+              <ProjectCard project={project} />
+            </Reveal>
           ))}
         </div>
       </section>
 
       <section className="section">
-        <div className="cta">
+        <Reveal className="cta">
           <div>
             <span className="sectionKicker">Contact</span>
             <h2>Hiring for a Product Associate role?</h2>
@@ -181,7 +240,7 @@ export default function Home() {
               {person.email}
             </a>
           </div>
-        </div>
+        </Reveal>
       </section>
     </Layout>
   );

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Layout from "@/components/Layout";
-import { education, experience, person, skills } from "@/data/content";
+import Reveal from "@/components/Reveal";
+import { education, experience, person, productApproach, skills } from "@/data/content";
 
 export default function About() {
   return (
@@ -8,7 +9,7 @@ export default function About() {
       title={`About — ${person.name}`}
       description="About Gauransh Kate: product-minded full-stack builder from Pune, India. Skills, training and education."
     >
-      <header className="pageHeader">
+      <Reveal as="header" className="pageHeader">
         <span className="sectionKicker">About me</span>
         <h1>I map the workflow, build the small version, then test it.</h1>
         <p className="lead">
@@ -16,14 +17,17 @@ export default function About() {
           (2025). I build software end to end and test it like a user. I use AI tools to move faster,
           and I can talk to engineers in their own language: Java, Spring Boot, React and SQL.
         </p>
-      </header>
+      </Reveal>
 
-      <div className="aboutGrid">
+      <Reveal className="aboutGrid">
         <div>
+          <div className="aboutPhoto">
+            <img src="/images/profile/gauransh.jpg" alt="Portrait of Gauransh Kate" />
+          </div>
           <div className="aboutBlock">
             <h2>Skills</h2>
-            {skills.map((group) => (
-              <div key={group.title} className={`skillGroup tone-${group.tone}`}>
+            {skills.map((group, i) => (
+              <Reveal key={group.title} className={`skillGroup tone-${group.tone}`} delay={i * 0.06}>
                 <div className="skillHead">
                   <span className="skillDot" aria-hidden="true" />
                   <h3>{group.title}</h3>
@@ -41,7 +45,7 @@ export default function About() {
                     Proof: <Link href={group.proof.href}>{group.proof.text}</Link>
                   </p>
                 )}
-              </div>
+              </Reveal>
             ))}
           </div>
 
@@ -81,7 +85,7 @@ export default function About() {
             <h2>Training</h2>
             <div className="timeline">
               {experience.map((item) => (
-                <div key={item.role} className="timelineItem">
+                <Reveal key={item.role} className="timelineItem">
                   <div className="timelineTop">
                     <h3>{item.role}</h3>
                     <span className="timelineTime">{item.time}</span>
@@ -92,7 +96,7 @@ export default function About() {
                       <li key={point}>{point}</li>
                     ))}
                   </ul>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -101,14 +105,14 @@ export default function About() {
             <h2>Education and certificates</h2>
             <div className="timeline">
               {education.map((item) => (
-                <div key={item.title} className="timelineItem">
+                <Reveal key={item.title} className="timelineItem">
                   <div className="timelineTop">
                     <h3>{item.title}</h3>
                     {item.time && <span className="timelineTime">{item.time}</span>}
                   </div>
                   <p className="timelinePlace">{item.place}</p>
                   {item.detail && <p className="timelineDetail">{item.detail}</p>}
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -122,8 +126,23 @@ export default function About() {
               each sample gets a promised time, and urgent samples get half of it.
             </p>
           </div>
+
+          <div className="aboutBlock">
+            <h2>My product approach</h2>
+            <ol className="approachList">
+              {productApproach.map((item) => (
+                <li key={item.step} className="approachItem">
+                  <span className="approachStep">{item.step}</span>
+                  <div>
+                    <h3>{item.title}</h3>
+                    <p>{item.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
-      </div>
+      </Reveal>
     </Layout>
   );
 }
